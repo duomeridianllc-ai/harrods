@@ -1,0 +1,10 @@
+{
+  "name": "real-luxury-trio",
+  "private": true,
+  "scripts": {
+    "newsletter:export": "node tools/export-newsletter.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}

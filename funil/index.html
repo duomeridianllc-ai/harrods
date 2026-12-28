@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Resumo da oferta · Real Luxury Trio</title>
+<link rel="stylesheet" href="/funil/panel.css?v=10">
+<script src="/funil/panel.js?v=10" defer></script>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M1 4H35L31 11H5ZM7 15H29L25 22H11ZM13 26H23L18 35Z"/></svg>TRIO <span>Analytics</span></div>
+<div class="row" id="tools" hidden><small id="sync"></small><button id="refresh" aria-label="Atualizar dados" title="Atualizar dados"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg></button><button id="exit">Sair</button></div>
+</div></header>
+<main class="wrap">
+<form hidden id="login">
+<div class="eyebrow">REAL LUXURY TRIO</div><h1>Resumo da oferta</h1>
+<label for="password">Senha de acesso</label>
+<input type="password" id="password" required autocomplete="current-password" maxlength="128">
+<button>Entrar no painel →</button>
+</form>
+<p role="status" id="message">Carregando painel…</p>
+<section id="dashboard" hidden>
+<div class="row heading">
+<div><div class="eyebrow">REAL LUXURY TRIO</div><h1>Resumo da oferta</h1></div>
+<div class="period" role="group" aria-label="Período"><button data-period="today" aria-pressed="true">Hoje</button><button data-period="yesterday">Ontem</button><button data-period="week">7 dias</button></div>
+</div>
+<article id="sales">
+<div class="numbers">
+<div><small>Vendas aprovadas</small><strong id="approved">—</strong></div>
+<div><small>Checkouts únicos</small><strong id="checkoutTotal">—</strong></div>
+<div><small>Vendas / checkouts</small><strong id="ratio">—</strong></div>
+<div><small>Sessões com carrinho</small><strong id="cartTotal">—</strong></div>
+</div>
+<div class="row editRow"><p id="salesInfo" role="status"></p><button id="edit">Editar vendas</button></div>
+<form id="editForm" hidden>
+<label for="count" id="countLabel">Total de vendas aprovadas no dia</label>
+<div class="row"><input id="count" type="number" inputmode="numeric" min="0" max="999999" required><button>Salvar total</button><button type="button" id="cancel">Cancelar</button></div>
+<p>Inclua todas as vendas até agora. Somente compras posteriores ao ajuste serão somadas.</p>
+</form>
+<details id="hook">
+<summary id="hookStatus">Conectar Kango</summary>
+<p>Salve aqui o segredo dos avisos da Kango. Depois, em “Avisos ao seu sistema”, use o endereço abaixo. Substituir o endereço interrompe o envio ao destino anterior.</p>
+<div class="hookLine"><code>https://www.newyorkmag.online/api/kango</code><button type="button" id="copyHook">Copiar</button></div>
+<form id="hookForm" autocomplete="off">
+<label for="hookSecret">Segredo do webhook da Kango</label>
+<div class="hookLine"><input type="password" autocomplete="off" id="hookSecret" minlength="8" maxlength="300" required><button>Salvar segredo</button></div>
+<p id="hookResult" role="status"></p>
+</form></details>
+</article>
+<article id="journey">
+<div class="row journeyHead"><div><h2>Jornada do cliente</h2><p id="journeyNote"></p></div>
+<div class="period" role="group" aria-label="Caminho até o checkout"><button data-route="all" aria-pressed="true">Visão geral</button><button data-route="bag" aria-pressed="false">Via carrinho</button><button data-route="direct" aria-pressed="false">Direto</button></div></div>
+<div id="stages"></div>
+<div id="insight"></div>
+</article>
+<details id="more"><summary>Ver detalhes do funil, países e atividade</summary>
+<div id="breakdown" hidden></div>
+<div class="row section"><h2>Volume de eventos</h2><small>Inclui acessos repetidos</small></div>
+<div id="cards"></div>
+<article id="ads"><div class="row"><h2>Meta Ads</h2><select id="campaign" aria-label="Campanha do Meta Ads" hidden></select></div><div id="adMetrics"></div><p id="adStatus" role="status"></p></article>
+<div class="two">
+<article><h2>Sessões e checkout</h2><div id="rates"></div></article>
+<article><div class="row"><h2 id="interval">Por hora</h2><select id="metric" aria-label="Métrica do gráfico"><option value="product">Produto</option><option value="journal">Jornal</option><option value="story">Advertorial</option><option value="cart">Carrinho</option><option value="checkout">Checkout</option></select></div>
+<div id="graph"></div><div id="legend"></div></article>
+</div>
+<div class="row section"><h2>Origem e atividade</h2><small id="since"></small></div>
+<div class="two">
+
+<article><div class="row"><h2>Países por etapa</h2><select id="geo" aria-label="Etapa do ranking de países"></select></div><div id="countries"></div></article>
+<article class="activity">
+<div class="row"><h2>Atividade recente</h2><small>Últimos 20 eventos · Brasília</small></div>
+<div id="recent"></div>
+<p>O país é estimado pela Vercel a partir da conexão. Uma VPN pode alterar essa localização.</p>
+</article>
+</div>
+</details><footer><p id="note"></p>
+<details><summary>Como as métricas são calculadas</summary>
+<p>As vendas são totais do período, vindos da Kango ou ajustados manualmente, sem vínculo individual com uma sessão. A última taxa divide vendas por todos os checkouts únicos e só aparece quando os dias com registro de vendas coincidem com os dias monitorados. No primeiro dia, os checkouts contam a partir do início da coleta.</p>
+<p>O total de checkout reúne todas as sessões com redirecionamento no período, mesmo sem uma visualização anterior do produto. Quem usou os dois caminhos aparece uma vez em “Ambos”. A jornada conta sessões com etapas na ordem indicada no período. Visitas incluem entradas pelo jornal, advertorial ou produto. Cada percentual entre etapas usa a anterior como base. A mesma sessão pode usar os dois caminhos. O histórico importado só entra no volume e no gráfico por período.</p>
+<p>Jornal reúne capa, busca, artigos e categorias. Cada carregamento conta uma visualização. Adições contam cliques em adicionar ao carrinho, sem multiplicar pela quantidade de kits. Checkout conta redirecionamentos gerados pela Kango, sem confirmar a abertura ou o pagamento.</p>
+<p>Uma sessão acompanha a mesma aba até 30 minutos de inatividade. As taxas usam sessões com as duas etapas dentro do período. Uma mesma pessoa pode ter mais de uma sessão. O país é aproximado. A coleta própria respeita os sinais de privacidade DNT e GPC. Dados anteriores à coleta e períodos futuros aparecem com traço.</p>
+</details></footer>
+</section></main></body></html>
